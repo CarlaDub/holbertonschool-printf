@@ -13,6 +13,7 @@ int (*get_print_func(char s))(va_list)
 		{'c', print_char},
 		{'s', print_string},
 		{'%', print_percent},
+		{'d', print_num},
 		{'\0', NULL}
 	};
 
