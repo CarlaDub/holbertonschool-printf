@@ -1,1 +1,104 @@
-man 3 printf
+.TH _PRINTF 3 "November 30, 2026" "Holberton School" "Programmer's Manual"
+.SH NAME
+_printf \- custom formatted output conversion
+.SH SYNOPSIS
+.B #include "main.h"
+.sp
+.BI "int _printf(const char *" format ", ...);"
+.SH DESCRIPTION
+The
+.BR _printf ()
+function produces output on standard output
+.RI ( stdout )
+according to a
+.I format
+string and a variable number of arguments.
+
+The
+.I format
+string is a character string composed of zero or more directives: ordinary characters (not
+.BR % ),
+which are copied unchanged to the output stream, and conversion specifications, each introduced by the
+.B %
+character and followed by a conversion specifier indicating the type of argument to print.
+
+The arguments must correspond properly with the conversion specifiers in
+.I format
+and are retrieved sequentially using the macros defined in
+.BR stdarg (3).
+.SH CONVERSION SPECIFIERS
+The character following
+.B %
+defines the output format of the corresponding argument:
+.TP
+.B c
+Converts an
+.I int
+argument to an
+.I unsigned char
+and prints the resulting ASCII character.
+.TP
+.B s
+Prints a null-terminated string
+.RI ( '\\0' )
+pointed to by a
+.I "char *"
+argument. If the pointer is
+.BR NULL ,
+the string
+.I "(null)"
+is printed instead.
+.TP
+.B %
+Prints a literal
+.B %
+character. No argument is consumed.
+.TP
+.B d, i
+Converts a signed
+.I int
+argument to signed decimal notation.
+.PP
+If an unknown character follows
+.BR % ,
+both the
+.B %
+and the unknown character are printed literally to standard output.
+.SH RETURN VALUE
+Upon successful return,
+.BR _printf ()
+returns the total number of characters printed (excluding the null byte used to end output to strings).
+
+If an output error is encountered, if
+.I format
+is
+.BR NULL ,
+or if a trailing single
+.B %
+character ends the
+.I format
+string, the function returns
+.BR -1 .
+.SH EXAMPLES
+Print a string, a character, and a literal percent sign:
+.PP
+.nf
+.RS
+#include "main.h"
+
+int main(void)
+{
+    int len;
+
+    len = _printf("Hello %s! Grade: %c (100%%)\\n", "Holberton", 'A');
+    return (0);
+}
+.RE
+.fi
+.SH SEE ALSO
+.BR printf (3),
+.BR putchar (3),
+.BR va_start (3),
+.BR va_arg (3),
+.BR va_end (3)
+.SH AUTHORS
