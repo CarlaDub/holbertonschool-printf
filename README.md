@@ -147,19 +147,23 @@ int main(void)
 
 ### Résultat en STDOUT
 
+```text
 Hello Holberton!
 Character: A
 String: Hello
 Percent: %
 Number: 42
 Integer: -42
+```
 
 ## Man page
 Le fichier man_3_printf présente le manuel d'utilisation de la fonction _printf.
 
 Pour consulter le manuel :
 
+```bash
 man ./man_3_printf
+```
 
 ## Testing
 Les tests permettent de vérifier le fonctionnement de la fonction _printf et des différents spécificateurs.
